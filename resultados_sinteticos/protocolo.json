@@ -1,0 +1,75 @@
+{
+  "seed": 42,
+  "dt_s": 900.0,
+  "profundidades_m": {
+    "T1": 0.01,
+    "T5": 0.05,
+    "T10": 0.1
+  },
+  "warmup_dias": 8,
+  "lambda_bounds_exploratorios": [
+    0.05,
+    4.0
+  ],
+  "C_bounds_exploratorios": [
+    500000.0,
+    4000000.0
+  ],
+  "etas_prescritos": [
+    0.0,
+    0.0001,
+    0.01
+  ],
+  "planos": {
+    "interanual_2024_2025": [
+      [
+        "2024-01-01",
+        "2025-01-01"
+      ],
+      [
+        "2025-01-01",
+        "2026-01-01"
+      ]
+    ],
+    "janela_chuvosa": [
+      [
+        "2024-11-01",
+        "2025-01-01"
+      ],
+      [
+        "2025-01-01",
+        "2025-05-01"
+      ]
+    ],
+    "janela_seca": [
+      [
+        "2025-05-01",
+        "2025-07-01"
+      ],
+      [
+        "2025-07-01",
+        "2025-11-01"
+      ]
+    ]
+  },
+  "t0_comparacao": {
+    "criterios": [
+      "cronologico",
+      "gradiente"
+    ],
+    "janela_gradiente_h": [
+      6,
+      10
+    ],
+    "regra_gradiente": "mediana do horário do menor abs((T10-T5)/0.05) por dia do treino",
+    "aplicacao_validacao": "mesmo horario determinado pelo treino",
+    "comparacao": "intersecao dos timestamps de calibracao e validacao",
+    "selecao_por_G_validacao": false
+  },
+  "avisos": [
+    "Profundidade do sensor G precisa de confirmação instrumental.",
+    "Precipitação mensal não representa umidade volumétrica.",
+    "Propriedades estimadas podem ser apenas coeficientes efetivos.",
+    "Pesos eta e intervalos de parâmetros são exploratórios."
+  ]
+}

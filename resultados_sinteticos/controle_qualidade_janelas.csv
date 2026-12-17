@@ -1,0 +1,7 @@
+experimento,conjunto,inicio,fim_exclusivo,registros,esperados,timestamps_faltantes,timestamps_fora_grade,valores_essenciais_invalidos,valido
+interanual_2024_2025,Calibração,2024-01-01,2025-01-01,35136,35136,0,0,0,True
+interanual_2024_2025,Validação,2025-01-01,2026-01-01,35040,35040,0,0,0,True
+janela_chuvosa,Calibração,2024-11-01,2025-01-01,5856,5856,0,0,0,True
+janela_chuvosa,Validação,2025-01-01,2025-05-01,11520,11520,0,0,0,True
+janela_seca,Calibração,2025-05-01,2025-07-01,5856,5856,0,0,0,True
+janela_seca,Validação,2025-07-01,2025-11-01,11808,11808,0,0,0,True

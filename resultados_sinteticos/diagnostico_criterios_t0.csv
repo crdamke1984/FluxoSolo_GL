@@ -1,0 +1,7 @@
+experimento,criterio_t0,t0_calibracao,t0_validacao,horario_gradiente_treino,dias_candidatos_gradiente_treino,warmup_dias,N_calibracao_comum,N_validacao_comum,primeiro_instante_val_comum,ultimo_instante_val_comum
+interanual_2024_2025,cronologico,2024-01-01 00:00:00,2025-01-01 00:00:00,,0,8,34335,34239,2025-01-09 08:15:00,2025-12-31 23:45:00
+interanual_2024_2025,gradiente,2024-01-01 08:15:00,2025-01-01 08:15:00,08:15,366,8,34335,34239,2025-01-09 08:15:00,2025-12-31 23:45:00
+janela_chuvosa,cronologico,2024-11-01 00:00:00,2025-01-01 00:00:00,,0,8,5056,10720,2025-01-09 08:00:00,2025-04-30 23:45:00
+janela_chuvosa,gradiente,2024-11-01 08:00:00,2025-01-01 08:00:00,08:00,61,8,5056,10720,2025-01-09 08:00:00,2025-04-30 23:45:00
+janela_seca,cronologico,2025-05-01 00:00:00,2025-07-01 00:00:00,,0,8,5055,11007,2025-07-09 08:15:00,2025-10-31 23:45:00
+janela_seca,gradiente,2025-05-01 08:15:00,2025-07-01 08:15:00,08:15,61,8,5055,11007,2025-07-09 08:15:00,2025-10-31 23:45:00

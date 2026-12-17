@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fluxosolo-gl"
+version = "1.2.0"
+description = "Software científico de reconstrução e análise do fluxo de calor do solo por modelos fracionários"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24,<3",
+    "pandas>=2.0,<3",
+    "scipy>=1.11,<2",
+    "matplotlib>=3.7,<4",
+]
+keywords = ["solo", "fluxo de calor", "derivada fracionária", "Grünwald–Letnikov", "identificação inversa"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering",
+]
+license = "MIT"
+
+[project.scripts]
+fluxosolo-gl = "fluxosolo_gl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

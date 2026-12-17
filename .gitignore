@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Ambientes virtuais
+venv/
+.venv/
+
+# Testes
+.pytest_cache/
+.coverage
+
+# Distribuição
+build/
+dist/
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# Editores
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/

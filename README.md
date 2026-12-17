@@ -1,25 +1,25 @@
-# FluxoSolo GL — Edição demonstrativa com dados sintéticos (v1.0)
+# FluxoSolo GL — Demonstration Edition with Synthetic Data (v1.0)
 
-Software de análise do fluxo de calor do solo em Python, com modelos
-fracionários e identificação inversa.
-**Esta distribuição não contém dados reais da estação meteorológica.**
-Todos os valores do arquivo `dados/dados_sinteticos.csv` são gerados
-artificialmente pelo programa, sem amostrar, ajustar ou reutilizar as
-observações históricas da estação.
+Python software for soil heat flux analysis using
+fractional-order models and inverse parameter identification.
+**This distribution does not contain any real data from the weather station.**
+All values in the `dados/dados_sinteticos.csv` file are generated
+artificially by the software, without sampling, fitting to, or reusing
+the station's historical observations.
 
-## O que esta edição realiza
+## What This Edition Does
 
-- Lê CSV com `timestamp`, `RG` (radiação global, W/m²), `Prec` (precipitação acumulada em 15 min, mm), `G` (fluxo de calor para dentro do solo, W/m²), `T1`, `T5`, `T10` (temperatura em °C a 1, 5 e 10 cm).
-- Simula cenário meteorológico tropical ilustrativo do hemisfério sul de 01/01/2024 a 31/12/2025, com grade de 15 minutos e semente aleatória fixa.
-- Gera irradiância diurna ligada à geometria solar, nuvens e chuva, episódios pluviométricos sazonais, e temperaturas do solo relacionadas entre si pela equação 1D de condução do calor.
-- Calcula `G` pela lei de Fourier (`G = -λ ∂T/∂z`) com λ = 1,20 W m⁻¹ K⁻¹, α = 6×10⁻⁷ m² s⁻¹ e C = 2,0×10⁶ J m⁻³ K⁻¹. Adiciona ruído instrumental pequeno às séries.
-- Mantém os modelos e protocolos analíticos de calibração 2024 / validação 2025, janelas chuvosa e seca, GL 1/2, parâmetros efetivos, bootstrap e gráficos.
+- Reads CSV files containing `timestamp`, `RG` (global solar radiation, W/m²), `Prec` (precipitation accumulated over 15 min, mm), `G` (heat flux into the soil, W/m²), `T1`, `T5`, and `T10` (temperature in °C at depths of 1, 5, and 10 cm).
+- Simulates an illustrative tropical meteorological scenario in the Southern Hemisphere from January 1, 2024, to December 31, 2025, using a 15-minute time grid and a fixed random seed.
+- Generates daytime irradiance governed by solar geometry, clouds, and rainfall, seasonal rainfall events, and soil temperatures interrelated through the one-dimensional heat conduction equation.
+- Calculates `G` using Fourier's law (`G = -λ ∂T/∂z`), with λ = 1.20 W m⁻¹ K⁻¹, α = 6×10⁻⁷ m² s⁻¹, and C = 2.0×10⁶ J m⁻³ K⁻¹. Adds a small amount of instrumental noise to the time series.
+- Retains the analytical models and protocols for calibration in 2024 and validation in 2025, wet and dry periods, the GL half-order derivative, effective parameters, bootstrap resampling, and plots.
 
-As hipóteses climáticas são apenas ilustrativas; **os dados e métricas simulados NÃO descrevem a estação real e NÃO devem ser usados como evidência empírica em artigo científico**. A simulação não resolve todos os processos físicos do solo (evaporação, infiltração, heterogeneidade, variação de propriedades térmicas com a água etc.).
+The climatic assumptions are illustrative only; **the simulated data and metrics DO NOT describe the actual station and MUST NOT be used as empirical evidence in a scientific article**. The simulation does not account for all physical soil processes (evaporation, infiltration, heterogeneity, variation in thermal properties with soil water content, etc.).
 
-## Instalação
+## Installation
 
-Requer Python 3.10+.
+Requires Python 3.10+.
 
 ```bash
 python3 -m venv .venv
@@ -27,73 +27,73 @@ source .venv/bin/activate
 python -m pip install -e .
 ```
 
-Se o ambiente Ubuntu não possuir `venv`, instale o pacote apropriado com as permissões necessárias.
+If `venv` is not available in your Ubuntu environment, install the appropriate package with the necessary permissions.
 
-## Recriar e usar os dados simulados
+## Recreating and Using the Simulated Data
 
-O arquivo CSV de demonstração já está incluído. Para regenerá-lo a partir do código
-com a mesma semente e parâmetros:
+The demonstration CSV file is already included. To regenerate it from the source code
+using the same seed and parameters:
 
 ```bash
 fluxosolo-gl gerar-sinteticos --saida dados/dados_sinteticos.csv
 ```
 
-Para validar o arquivo de exemplo:
+To validate the sample file:
 
 ```bash
 fluxosolo-gl validar --dados dados/dados_sinteticos.csv
 ```
 
-Para gerar todas as tabelas e figuras com dados *sintéticos*:
+To generate all tables and figures using *synthetic* data:
 
 ```bash
 fluxosolo-gl executar --dados dados/dados_sinteticos.csv --saida resultados_sinteticos
 ```
 
-É possível executar sem instalação de atalhos:
+The software can also be run without installing command-line entry points:
 
 ```bash
 python3 executar_com_dados.py
 ```
 
-Ou apenas tabelas (sem imagens):
+Or to generate tables only (without figures):
 
 ```bash
 python3 executar_fluxosolo.py executar --dados dados/dados_sinteticos.csv --saida resultados_sinteticos --sem-figuras
 ```
 
-Para simular outro período, use `--inicio AAAA-MM-DD --fim AAAA-MM-DD` (fim incluso),
-mas a análise integral exige os períodos de 2024/2025 definidos no protocolo.
-Semente alternativa: `--semente 123`.
+To simulate a different period, use `--inicio YYYY-MM-DD --fim YYYY-MM-DD` (inclusive end date),
+but the full analysis requires the 2024/2025 periods defined in the protocol.
+Alternative random seed: `--semente 123`.
 
-## Conteúdo
+## Contents
 
-- `dados/dados_sinteticos.csv`: **somente dados sintéticos**.
-- `src/fluxosolo_gl/sintetico.py`: gerador meteorológico/ térmico determinístico.
-- `src/fluxosolo_gl/{numerico,constantes,pipeline,graficos,cli}.py`: pipeline científico.
-- `executar_com_dados.py`: execução do exemplo incluído.
-- `tests/`: testes numéricos, gráficos e plausibilidade físico-temporal da simulação.
-- `METODOLOGIA_SINTETICA.md`: hipóteses e limitações do simulador.
+- `dados/dados_sinteticos.csv`: **synthetic data only**.
+- `src/fluxosolo_gl/sintetico.py`: deterministic meteorological and thermal data generator.
+- `src/fluxosolo_gl/{numerico,constantes,pipeline,graficos,cli}.py`: scientific pipeline.
+- `executar_com_dados.py`: runs the included example.
+- `tests/`: numerical and plotting tests, and tests of the physical and temporal plausibility of the simulation.
+- `METODOLOGIA_SINTETICA.md`: simulator assumptions and limitations.
 
-Os arquivos produzidos na execução (PNG, PDF, CSV e JSON) são resultados
-**de demonstração**; não foram gerados a partir de dados reais.
+The files produced during execution (PNG, PDF, CSV, and JSON) are
+**demonstration outputs**; they were not generated from real data.
 
-## Testes
+## Tests
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-## Notas técnicas
+## Technical Notes
 
-- O classificador de dia/noite usa radiação global, e o experimento considera limiar operacional de 80 mm/mês.
-- Todas as janelas experimentais de 2024–2025 têm a frequência de 15 minutos.
-- A série foi simulada de forma independente do histórico observado.
-- Não se definiu uma licença de código aberto nesta distribuição.
+- The day/night classifier uses global solar radiation, and the experiment adopts an operational threshold of 80 mm/month.
+- All experimental periods in 2024–2025 have a 15-minute sampling interval.
+- The time series was simulated independently of the historical observations.
+- No open-source license has been specified for this distribution.
 
-## Licença
+## License
 
-O FluxoSolo GL é distribuído sob a licença MIT.
+FluxoSolo GL is distributed under the MIT License.
 
-Consulte o arquivo LICENSE para conhecer as condições
-de utilização, modificação e distribuição.
+See the LICENSE file for the terms of
+use, modification, and distribution.
